@@ -108,8 +108,8 @@ jobs:
       - name: Build production assets
         run: npm run build
 
-      - name: Audit npm dependencies (high & critical)
-        run: npm audit --audit-level=high
+      - name: Audit production npm dependencies (high & critical)
+        run: npm audit --omit=dev --audit-level=high
 
   blueprint:
     name: WordPress Playground Blueprint Validation

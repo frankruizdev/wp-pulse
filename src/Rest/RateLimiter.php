@@ -159,10 +159,10 @@ final class RateLimiter {
 	 * Increments the counter for a window atomically when external object cache is available,
 	 * or persists via WordPress transients otherwise.
 	 *
-	 * @param string                         $key           Storage key.
-	 * @param array{count: int, reset_at: int} $state       Previous read state.
-	 * @param int                            $windowSeconds Window duration in seconds.
-	 * @param int                            $now           Current Unix timestamp.
+	 * @param string                           $key           Storage key.
+	 * @param array{count: int, reset_at: int} $state         Previous read state.
+	 * @param int                              $windowSeconds Window duration in seconds.
+	 * @param int                              $now           Current Unix timestamp.
 	 * @return int New count value.
 	 */
 	private function incrementWindow( string $key, array $state, int $windowSeconds, int $now ): int {

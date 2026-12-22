@@ -71,7 +71,7 @@ final class AuditCache {
 			if (
 				null !== $stored
 				&& $stored->contentHash === $currentHash
-				&& $stored->schemaVersion === AuditEngine::SCHEMA_VERSION
+				&& AuditEngine::SCHEMA_VERSION === $stored->schemaVersion
 			) {
 				return $stored->withCached( true );
 			}
@@ -252,7 +252,7 @@ final class AuditCache {
 			if (
 				null !== $stored
 				&& $stored->contentHash === $currentHash
-				&& $stored->schemaVersion === AuditEngine::SCHEMA_VERSION
+				&& AuditEngine::SCHEMA_VERSION === $stored->schemaVersion
 			) {
 				$evaluated[] = [
 					'post'   => $post,

@@ -297,6 +297,7 @@ final class HeadingHierarchyRule implements RuleInterface {
 				suggestionType: null,
 				target: $target
 			);
+
 			$previousLevel = 1;
 			return;
 		}
