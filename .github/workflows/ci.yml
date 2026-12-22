@@ -1,0 +1,217 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP Quality & Tests (PHP ${{ matrix.php-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version:
+          - '8.2'
+          - '8.3'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: mbstring, json, gd
+          tools: composer:v2
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-php${{ matrix.php-version }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-php${{ matrix.php-version }}-
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Run PHPStan static analysis
+        run: composer run phpstan
+
+      - name: Run WordPress Coding Standards (PHPCS)
+        run: composer run phpcs
+
+      - name: Run PHPUnit test suite
+        run: composer run test
+
+      - name: Audit Composer dependencies
+        run: composer audit
+
+  js:
+    name: JS/TS Quality, Tests & Build (Node 20)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache npm dependencies
+        if: hashFiles('package-lock.json') != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-npm-
+
+      - name: Install npm dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run ESLint
+        run: npm run lint:js
+
+      - name: Run JS/TS unit tests
+        run: npm run test:js
+
+      - name: Build production assets
+        run: npm run build
+
+      - name: Audit npm dependencies (high & critical)
+        run: npm audit --audit-level=high
+
+  blueprint:
+    name: WordPress Playground Blueprint Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup PHP 8.3 for embedded runPHP syntax check
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Validate blueprint.json structure and embedded PHP syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+
+            const raw = fs.readFileSync("blueprint.json", "utf8");
+            const bp = JSON.parse(raw);
+
+            const assert = (cond, msg) => {
+              if (!cond) {
+                console.error("Blueprint validation failed:", msg);
+                process.exit(1);
+              }
+            };
+
+            assert(
+              bp.$schema === "https://playground.wordpress.net/blueprint-schema.json",
+              "Missing or invalid $schema URL"
+            );
+            assert(bp.login === true, "Expected top-level login: true");
+            assert(
+              typeof bp.landingPage === "string" && bp.landingPage.startsWith("/"),
+              "landingPage must be a root-relative path string"
+            );
+            assert(
+              Array.isArray(bp.steps) && bp.steps.length > 0,
+              "steps must be a non-empty array"
+            );
+
+            const allowedSteps = new Set([
+              "activatePlugin",
+              "activateTheme",
+              "defineWpConfigConsts",
+              "enableMultisite",
+              "importWxr",
+              "installPlugin",
+              "installTheme",
+              "login",
+              "mkdir",
+              "mv",
+              "request",
+              "rmdir",
+              "rm",
+              "runPHP",
+              "runSql",
+              "setSiteOptions",
+              "unzip",
+              "wp-cli",
+              "writeFile"
+            ]);
+
+            let hasInstallPlugin = false;
+            let runPhpCount = 0;
+
+            bp.steps.forEach((step, idx) => {
+              assert(step && typeof step === "object", `steps[${idx}] must be an object`);
+              assert(
+                typeof step.step === "string" && allowedSteps.has(step.step),
+                `steps[${idx}] has unsupported step type: ${step.step}`
+              );
+
+              if (step.step === "installPlugin") {
+                hasInstallPlugin = true;
+                const pd = step.pluginData || step.pluginZipFile;
+                assert(pd && typeof pd === "object", `steps[${idx}] missing pluginData`);
+                assert(pd.resource === "url", `steps[${idx}] pluginData.resource must be "url"`);
+                assert(
+                  typeof pd.url === "string" && /^https:\/\/.+\.zip$/.test(pd.url),
+                  `steps[${idx}] pluginData.url must be an https:// .zip URL`
+                );
+              }
+
+              if (step.step === "runPHP") {
+                runPhpCount++;
+                assert(typeof step.code === "string" && step.code.trim().startsWith("<?php"), `steps[${idx}] runPHP code must start with <?php`);
+                execFileSync("php", ["-l"], { input: step.code, stdio: ["pipe", "inherit", "inherit"] });
+              }
+            });
+
+            assert(hasInstallPlugin, "Blueprint must include an installPlugin step");
+            assert(runPhpCount > 0, "Blueprint must include a runPHP demo seeding step");
+
+            console.log(`blueprint.json valid (${bp.steps.length} steps, ${runPhpCount} runPHP step(s) linted cleanly).`);
+          '

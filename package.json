@@ -1,0 +1,38 @@
+{
+	"name": "wp-pulse",
+	"version": "1.0.0",
+	"description": "Real-time editorial quality, accessibility, SEO, and performance auditing for WordPress.",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"typecheck": "tsc --noEmit",
+		"lint": "wp-scripts lint-js src-js blocks tests/js",
+		"lint:js": "wp-scripts lint-js src-js blocks tests/js",
+		"test": "jest",
+		"test:js": "jest",
+		"test:unit": "jest",
+		"test:watch": "jest --watch"
+	},
+	"devDependencies": {
+		"@testing-library/jest-dom": "^6.6.3",
+		"@testing-library/react": "^16.2.0",
+		"@testing-library/user-event": "^14.6.1",
+		"@types/jest": "^29.5.14",
+		"@types/node": "^20.17.19",
+		"@types/react": "^18.3.18",
+		"@types/react-dom": "^18.3.5",
+		"@wordpress/scripts": "^30.10.0",
+		"copy-webpack-plugin": "^12.0.2",
+		"jest-environment-jsdom": "^29.7.0",
+		"react": "^18.3.1",
+		"react-dom": "^18.3.1",
+		"ts-jest": "^29.2.5",
+		"typescript": "^5.7.3"
+	},
+	"engines": {
+		"node": ">=20.0.0",
+		"npm": ">=10.0.0"
+	}
+}

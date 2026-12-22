@@ -1,0 +1,52 @@
+# Version control & CI/CD
+/.git
+/.github
+/.gitignore
+/.distignore
+
+# Editor & tool configuration
+/.editorconfig
+/.eslintrc*
+/.eslintignore
+/.prettierrc*
+/.prettierignore
+/.nvmrc
+/.env*
+/.wp-env*
+/.idea
+/.vscode
+
+# Build & development dependencies
+/node_modules
+/src-js
+/blocks
+/tests
+/docs
+/coverage
+/dist
+
+# Package manager & QA config files
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/tsconfig.json
+/phpstan.neon
+/phpstan.neon.dist
+/phpcs.xml
+/phpcs.xml.dist
+/phpunit.xml
+/phpunit.xml.dist
+/vitest.config.*
+/jest.config.*
+/webpack.config.*
+/blueprint.json
+
+# Caches, archives & OS artifacts
+.phpunit.result.cache
+.phpcs.cache
+.phpstan.cache
+*.zip
+*.log
+.DS_Store
+Thumbs.db

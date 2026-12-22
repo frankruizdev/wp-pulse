@@ -1,0 +1,14 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 8
+	phpVersion: 80200
+	paths:
+		- wp-pulse.php
+		- uninstall.php
+		- src
+	stubFiles:
+		- tests/phpunit/Stubs/WpFutureStubs.php
+	treatPhpDocTypesAsCertain: false
+	checkMissingCallableSignature: true

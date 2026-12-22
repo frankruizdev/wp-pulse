@@ -1,0 +1,8 @@
+.wp-block-wp-pulse-health-badge.wp-pulse-badge-block--editor {
+	margin: 8px 0;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill--editor-preview {
+	cursor: default;
+	border-style: dashed;
+}

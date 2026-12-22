@@ -1,0 +1,500 @@
+.wp-block-wp-pulse-health-badge {
+	--wp-pulse-accent: #3858e9;
+	--wp-pulse-surface-base: #ffffff;
+	--wp-pulse-surface-subtle: #f6f7f7;
+	--wp-pulse-surface-sunken: #f0f0f1;
+	--wp-pulse-border-subtle: #e0e0e0;
+	--wp-pulse-border-card: #dcdcde;
+	--wp-pulse-border-strong: #8c8f94;
+	--wp-pulse-text-primary: #1e1e1e;
+	--wp-pulse-text-secondary: #50575e;
+	--wp-pulse-text-inverse: #ffffff;
+	--wp-pulse-healthy-text: #005a28;
+	--wp-pulse-healthy-stroke: #008a20;
+	--wp-pulse-healthy-bg: #edfaef;
+	--wp-pulse-warning-text: #7c4a03;
+	--wp-pulse-warning-stroke: #996800;
+	--wp-pulse-warning-bg: #fcf9e8;
+	--wp-pulse-critical-text: #8a181c;
+	--wp-pulse-critical-stroke: #cc1818;
+	--wp-pulse-critical-bg: #fcf0f1;
+	--wp-pulse-info-text: #0a4b78;
+	--wp-pulse-info-stroke: #2271b1;
+	--wp-pulse-info-bg: #f0f6fc;
+	--wp-pulse-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--wp-pulse-radius-md: 4px;
+	--wp-pulse-radius-lg: 8px;
+	--wp-pulse-radius-pill: 9999px;
+	--wp-pulse-shadow-drawer: 0 4px 16px rgba(0, 0, 0, 0.08);
+	--wp-pulse-focus-ring-offset: 0 0 0 2px #ffffff, 0 0 0 4px var(--wp-pulse-accent);
+	--wp-pulse-duration-fast: 150ms;
+	--wp-pulse-ease: cubic-bezier(0.2, 0, 0, 1);
+
+	max-width: 680px;
+	font-family: var(--wp-pulse-font-sans);
+	font-size: 14px;
+	line-height: 1.45;
+	color: var(--wp-pulse-text-primary);
+	box-sizing: border-box;
+	margin: 16px 0;
+}
+
+.wp-block-wp-pulse-health-badge *,
+.wp-block-wp-pulse-health-badge *::before,
+.wp-block-wp-pulse-health-badge *::after {
+	box-sizing: border-box;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Collapsed Toggle Pill */
+.wp-block-wp-pulse-health-badge .wp-pulse-pill {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-height: 44px;
+	padding: 8px 14px;
+	border-radius: var(--wp-pulse-radius-pill);
+	border: 1px solid var(--wp-pulse-border-strong);
+	background: var(--wp-pulse-surface-base);
+	color: var(--wp-pulse-text-primary);
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.3;
+	cursor: pointer;
+	outline: 2px solid transparent;
+	text-align: start;
+	max-width: 100%;
+	transition:
+		background-color var(--wp-pulse-duration-fast) var(--wp-pulse-ease),
+		border-color var(--wp-pulse-duration-fast) var(--wp-pulse-ease);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill--unaudited {
+	cursor: default;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill:hover:not(.wp-pulse-pill--unaudited) {
+	background: var(--wp-pulse-surface-subtle);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill:focus-visible {
+	box-shadow: var(--wp-pulse-focus-ring-offset);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__main {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__dot--healthy {
+	background: var(--wp-pulse-healthy-stroke);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__dot--warning {
+	background: var(--wp-pulse-warning-stroke);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__dot--critical {
+	background: var(--wp-pulse-critical-stroke);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__dot--neutral {
+	background: var(--wp-pulse-border-strong);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__brand {
+	font-weight: 700;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__divider {
+	width: 1px;
+	height: 14px;
+	background: var(--wp-pulse-border-card);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__score {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	padding: 2px 8px;
+	border-radius: var(--wp-pulse-radius-pill);
+	font-size: 12px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__score--healthy {
+	background: var(--wp-pulse-healthy-bg);
+	color: var(--wp-pulse-healthy-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__score--warning {
+	background: var(--wp-pulse-warning-bg);
+	color: var(--wp-pulse-warning-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__score--critical {
+	background: var(--wp-pulse-critical-bg);
+	color: var(--wp-pulse-critical-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__summary {
+	font-size: 12px;
+	color: var(--wp-pulse-text-secondary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill__chevron {
+	display: inline-flex;
+	color: var(--wp-pulse-text-secondary);
+	margin-inline-start: 4px;
+	transition: transform var(--wp-pulse-duration-fast) var(--wp-pulse-ease);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-pill[aria-expanded="true"] .wp-pulse-pill__chevron {
+	transform: rotate(180deg);
+}
+
+/* Inline Expanding Drawer */
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer {
+	margin-top: 8px;
+	padding: 16px;
+	border-radius: var(--wp-pulse-radius-lg);
+	border: 1px solid var(--wp-pulse-border-card);
+	background: var(--wp-pulse-surface-base);
+	box-shadow: var(--wp-pulse-shadow-drawer);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer[hidden] {
+	display: none;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--wp-pulse-text-primary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__badges {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__demo-pill {
+	padding: 2px 8px;
+	border-radius: var(--wp-pulse-radius-pill);
+	background: var(--wp-pulse-surface-sunken);
+	color: var(--wp-pulse-text-secondary);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__band {
+	padding: 2px 8px;
+	border-radius: var(--wp-pulse-radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__band--healthy {
+	background: var(--wp-pulse-healthy-bg);
+	color: var(--wp-pulse-healthy-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__band--warning {
+	background: var(--wp-pulse-warning-bg);
+	color: var(--wp-pulse-warning-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__band--critical {
+	background: var(--wp-pulse-critical-bg);
+	color: var(--wp-pulse-critical-text);
+}
+
+/* 4-Column Category Strip */
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__categories {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__category-tile {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px;
+	padding: 8px 10px;
+	border-radius: var(--wp-pulse-radius-md);
+	background: var(--wp-pulse-surface-subtle);
+	border: 1px solid var(--wp-pulse-border-subtle);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__category-name {
+	font-size: 12px;
+	color: var(--wp-pulse-text-secondary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__category-score {
+	font-size: 13px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__category-score--healthy {
+	color: var(--wp-pulse-healthy-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__category-score--warning {
+	color: var(--wp-pulse-warning-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__category-score--critical {
+	color: var(--wp-pulse-critical-text);
+}
+
+/* Severity Filter Pills */
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 12px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill {
+	min-height: 36px;
+	padding: 6px 12px;
+	border-radius: var(--wp-pulse-radius-pill);
+	border: 1px solid var(--wp-pulse-border-card);
+	background: var(--wp-pulse-surface-base);
+	color: var(--wp-pulse-text-primary);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	outline: 2px solid transparent;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill:hover:not(.is-active) {
+	background: var(--wp-pulse-surface-sunken);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill.is-active {
+	background: var(--wp-pulse-text-primary);
+	border-color: var(--wp-pulse-text-primary);
+	color: var(--wp-pulse-text-inverse);
+	font-weight: 600;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill:focus-visible {
+	box-shadow: var(--wp-pulse-focus-ring-offset);
+}
+
+/* Issue List */
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item {
+	border: 1px solid var(--wp-pulse-border-subtle);
+	border-inline-start: 3px solid var(--wp-pulse-info-stroke);
+	border-radius: var(--wp-pulse-radius-md);
+	padding: 12px;
+	margin-bottom: 8px;
+	background: var(--wp-pulse-surface-subtle);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item[hidden] {
+	display: none;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item--critical {
+	border-inline-start-color: var(--wp-pulse-critical-stroke);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item--warning {
+	border-inline-start-color: var(--wp-pulse-warning-stroke);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item--info {
+	border-inline-start-color: var(--wp-pulse-info-stroke);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__severity {
+	padding: 2px 7px;
+	border-radius: var(--wp-pulse-radius-pill);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__severity--critical {
+	background: var(--wp-pulse-critical-bg);
+	color: var(--wp-pulse-critical-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__severity--warning {
+	background: var(--wp-pulse-warning-bg);
+	color: var(--wp-pulse-warning-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__severity--info {
+	background: var(--wp-pulse-info-bg);
+	color: var(--wp-pulse-info-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__category {
+	font-size: 11px;
+	color: var(--wp-pulse-text-secondary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__message {
+	margin: 0 0 4px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--wp-pulse-text-primary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-issue-item__recommendation {
+	margin: 0;
+	font-size: 12px;
+	color: var(--wp-pulse-text-secondary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-empty-filter {
+	margin: 8px 0 0;
+	padding: 16px;
+	text-align: center;
+	font-size: 13px;
+	color: var(--wp-pulse-text-secondary);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-empty-filter[hidden] {
+	display: none;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__healthy {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px;
+	border-radius: var(--wp-pulse-radius-md);
+	background: var(--wp-pulse-healthy-bg);
+	color: var(--wp-pulse-healthy-text);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__healthy-text {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+/* Footer */
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid var(--wp-pulse-border-subtle);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__edit-link {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--wp-pulse-accent);
+	text-decoration: underline;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__close-btn {
+	margin-inline-start: auto;
+	min-height: 36px;
+	padding: 6px 12px;
+	border-radius: var(--wp-pulse-radius-md);
+	border: 1px solid var(--wp-pulse-border-card);
+	background: var(--wp-pulse-surface-base);
+	color: var(--wp-pulse-text-primary);
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	outline: 2px solid transparent;
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__close-btn:hover {
+	background: var(--wp-pulse-surface-sunken);
+}
+
+.wp-block-wp-pulse-health-badge .wp-pulse-drawer__close-btn:focus-visible {
+	box-shadow: var(--wp-pulse-focus-ring-offset);
+}
+
+@media (pointer: coarse) {
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill,
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer__close-btn {
+		min-height: 44px;
+	}
+}
+
+@media (max-width: 480px) {
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer__categories {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill {
+		min-height: 44px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-wp-pulse-health-badge .wp-pulse-pill,
+	.wp-block-wp-pulse-health-badge .wp-pulse-pill__chevron {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.wp-block-wp-pulse-health-badge .wp-pulse-pill,
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer,
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer__filter-pill,
+	.wp-block-wp-pulse-health-badge .wp-pulse-issue-item,
+	.wp-block-wp-pulse-health-badge .wp-pulse-drawer__close-btn {
+		border: 1px solid CanvasText;
+	}
+}

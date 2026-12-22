@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-pulse/health-badge",
+	"version": "1.0.0",
+	"title": "WP Pulse Health Badge",
+	"category": "widgets",
+	"icon": "heart",
+	"description": "Displays an interactive editorial health report badge powered by the WordPress Interactivity API.",
+	"keywords": [ "editorial", "seo", "accessibility", "health", "audit", "pulse" ],
+	"textdomain": "wp-pulse",
+	"attributes": {
+		"demoMode": {
+			"type": "boolean",
+			"default": false
+		},
+		"expandedByDefault": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"interactivity": true,
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
