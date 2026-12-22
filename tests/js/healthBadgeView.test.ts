@@ -90,12 +90,12 @@ describe( 'wp-pulse/health-badge Interactivity API store', () => {
 
 		expect( preventDefault ).toHaveBeenCalledTimes( 1 );
 		expect( ctx.isOpen ).toBe( false );
-		expect( document.activeElement ).toBe( pill );
+		expect( pill.ownerDocument.activeElement ).toBe( pill );
 
 		ctx.isOpen = true;
 		closeBtn.focus();
 		healthBadgeStoreConfig.actions.closeDrawer();
 		expect( ctx.isOpen ).toBe( false );
-		expect( document.activeElement ).toBe( pill );
+		expect( pill.ownerDocument.activeElement ).toBe( pill );
 	} );
 } );

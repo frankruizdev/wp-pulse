@@ -123,7 +123,7 @@ final class SetImageAltFixer implements FixerInterface {
 		$updated   = false;
 		$alreadyOk = false;
 
-		while ( $processor->next_tag( 'IMG' ) ) {
+		while ( $processor->next_tag( [ 'tag_name' => 'IMG' ] ) ) {
 			if ( $ordinal === $targetImgPosition ) {
 				$currentAlt = $processor->get_attribute( 'alt' );
 				if ( is_string( $currentAlt ) && $currentAlt === $sanitizedAlt ) {
@@ -206,7 +206,7 @@ final class SetImageAltFixer implements FixerInterface {
 			$processor = new \WP_HTML_Tag_Processor( $content );
 			$ordinal   = 0;
 
-			while ( $processor->next_tag( 'IMG' ) ) {
+			while ( $processor->next_tag( [ 'tag_name' => 'IMG' ] ) ) {
 				if ( null !== $imageIndex && $ordinal === $imageIndex ) {
 					return $ordinal;
 				}
@@ -301,7 +301,7 @@ final class SetImageAltFixer implements FixerInterface {
 
 		if ( '' !== $innerHtml ) {
 			$processor = new \WP_HTML_Tag_Processor( $innerHtml );
-			while ( $processor->next_tag( 'IMG' ) ) {
+			while ( $processor->next_tag( [ 'tag_name' => 'IMG' ] ) ) {
 				$class = $processor->get_attribute( 'class' );
 				$attId = $blockAttId;
 				if ( null === $attId && is_string( $class ) && 1 === preg_match( '/\bwp-image-(\d+)\b/', $class, $m ) ) {

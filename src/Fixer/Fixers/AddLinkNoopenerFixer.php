@@ -47,7 +47,7 @@ final class AddLinkNoopenerFixer implements FixerInterface {
 		$matchedAnyTarget = false;
 		$changesApplied   = 0;
 
-		while ( $processor->next_tag( 'A' ) ) {
+		while ( $processor->next_tag( [ 'tag_name' => 'A' ] ) ) {
 			$targetAttr = $processor->get_attribute( 'target' );
 			if ( ! is_string( $targetAttr ) || '_blank' !== strtolower( trim( $targetAttr ) ) ) {
 				continue;

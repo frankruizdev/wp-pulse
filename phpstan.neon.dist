@@ -8,7 +8,7 @@ parameters:
 		- wp-pulse.php
 		- uninstall.php
 		- src
-	stubFiles:
+	scanFiles:
 		- tests/phpunit/Stubs/WpFutureStubs.php
 	treatPhpDocTypesAsCertain: false
 	checkMissingCallableSignature: true

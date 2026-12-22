@@ -66,7 +66,7 @@ final class RestController extends \WP_REST_Controller {
 
 		// 1. GET /wp-json/wp-pulse/v1/audit/{post_id}
 		register_rest_route(
-			$this->namespace,
+			self::REST_NAMESPACE,
 			'/audit/(?P<post_id>\d+)',
 			[
 				[
@@ -80,7 +80,7 @@ final class RestController extends \WP_REST_Controller {
 
 		// 2. POST /wp-json/wp-pulse/v1/audit/{post_id}/run
 		register_rest_route(
-			$this->namespace,
+			self::REST_NAMESPACE,
 			'/audit/(?P<post_id>\d+)/run',
 			[
 				[
@@ -94,7 +94,7 @@ final class RestController extends \WP_REST_Controller {
 
 		// 3. POST /wp-json/wp-pulse/v1/audit/{post_id}/fix
 		register_rest_route(
-			$this->namespace,
+			self::REST_NAMESPACE,
 			'/audit/(?P<post_id>\d+)/fix',
 			[
 				[
@@ -145,7 +145,7 @@ final class RestController extends \WP_REST_Controller {
 
 		// 4. POST /wp-json/wp-pulse/v1/audit/{post_id}/suggest
 		register_rest_route(
-			$this->namespace,
+			self::REST_NAMESPACE,
 			'/audit/(?P<post_id>\d+)/suggest',
 			[
 				[
@@ -190,7 +190,7 @@ final class RestController extends \WP_REST_Controller {
 
 		// 5. GET /wp-json/wp-pulse/v1/summary
 		register_rest_route(
-			$this->namespace,
+			self::REST_NAMESPACE,
 			'/summary',
 			[
 				[

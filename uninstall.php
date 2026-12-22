@@ -22,12 +22,15 @@ if ( $wpdb instanceof wpdb ) {
 	$wp_pulse_transient_like         = $wpdb->esc_like( '_transient_wp_pulse_' ) . '%';
 	$wp_pulse_transient_timeout_like = $wpdb->esc_like( '_transient_timeout_wp_pulse_' ) . '%';
 
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clean uninstall cleanup of dynamic epoch-scoped transients.
-	$wpdb->query(
-		$wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
-			$wp_pulse_transient_like,
-			$wp_pulse_transient_timeout_like
-		)
+	$wp_pulse_sql = $wpdb->prepare(
+		'DELETE FROM %i WHERE option_name LIKE %s OR option_name LIKE %s',
+		$wpdb->options,
+		$wp_pulse_transient_like,
+		$wp_pulse_transient_timeout_like
 	);
+
+	if ( is_string( $wp_pulse_sql ) ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Prepared directly above with %i/%s placeholders.
+		$wpdb->query( $wp_pulse_sql );
+	}
 }

@@ -129,16 +129,18 @@ interface ToggleMockProps {
 }
 
 export function ToggleControl( { label, checked, onChange, help }: ToggleMockProps ) {
+	const inputId = `mock-toggle-${ label.toLowerCase().replace( /\s+/g, '-' ) }`;
 	return (
-		<label>
+		<div>
 			<input
+				id={ inputId }
 				type="checkbox"
 				checked={ checked }
 				onChange={ ( e ) => onChange( e.target.checked ) }
 			/>
-			<span>{ label }</span>
+			<label htmlFor={ inputId }>{ label }</label>
 			{ help && <span>{ help }</span> }
-		</label>
+		</div>
 	);
 }
 
