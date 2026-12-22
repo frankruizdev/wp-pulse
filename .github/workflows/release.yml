@@ -110,14 +110,16 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           TAG_NAME: ${{ github.ref_name }}
         run: |
-          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
-            gh release upload "$TAG_NAME" wp-pulse.zip wp-pulse.zip.sha256 --clobber
+          if gh release view "$TAG_NAME" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" wp-pulse.zip wp-pulse.zip.sha256 --repo "$GH_REPO" --clobber
           else
             gh release create "$TAG_NAME" \
               wp-pulse.zip \
               wp-pulse.zip.sha256 \
+              --repo "$GH_REPO" \
               --title "WP Pulse $TAG_NAME" \
               --generate-notes
           fi
