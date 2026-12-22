@@ -366,7 +366,8 @@ final class AiSuggestionService {
 
 		// Collect nearest preceding heading or adjacent paragraph for context.
 		$surroundingParts = [];
-		for ( $i = $matchedIndex - 1; $i >= max( 0, $matchedIndex - 3 ); --$i ) {
+		$startIndex       = max( 0, $matchedIndex - 3 );
+		for ( $i = $matchedIndex - 1; $i >= $startIndex; --$i ) {
 			$prevHtml = $this->flattenBlockHtml( $meaningfulBlocks[ $i ], 1 );
 			$prevText = trim( wp_strip_all_tags( $prevHtml, true ) );
 			if ( '' !== $prevText ) {

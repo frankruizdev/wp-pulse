@@ -33,10 +33,12 @@
 		<exclude name="WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase"/>
 		<exclude name="WordPress.NamingConventions.ValidVariableName.InterpolatedVariableNotSnakeCase"/>
 		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
-		<!-- Allow inline PHPStan @var annotations, generic docblock types, and @inheritDoc -->
+		<!-- Allow inline PHPStan @var annotations, generic/array-shape docblock types, and @inheritDoc -->
 		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
 		<exclude name="Squiz.Commenting.FunctionComment.IncorrectTypeHint"/>
 		<exclude name="Squiz.Commenting.FunctionComment.MissingParamTag"/>
+		<exclude name="Squiz.Commenting.FunctionComment.SpacingAfterParamType"/>
+		<exclude name="Generic.Formatting.MultipleStatementAlignment.NotSameWarning"/>
 	</rule>
 
 	<rule ref="WordPress.WP.I18n">
