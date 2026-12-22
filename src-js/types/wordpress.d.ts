@@ -28,7 +28,14 @@ declare module '@wordpress/element' {
 }
 
 declare module '@wordpress/components' {
-	import type { ReactNode, MouseEventHandler, Ref } from 'react';
+	import type {
+		FC,
+		ForwardRefExoticComponent,
+		MouseEventHandler,
+		ReactNode,
+		Ref,
+		RefAttributes,
+	} from 'react';
 
 	export interface ButtonProps {
 		children?: ReactNode;
@@ -51,8 +58,8 @@ declare module '@wordpress/components' {
 		ref?: Ref<HTMLButtonElement>;
 	}
 
-	export const Button: React.ForwardRefExoticComponent<
-		ButtonProps & React.RefAttributes<HTMLButtonElement>
+	export const Button: ForwardRefExoticComponent<
+		ButtonProps & RefAttributes<HTMLButtonElement>
 	>;
 
 	export interface NoticeProps {
@@ -64,13 +71,13 @@ declare module '@wordpress/components' {
 		politeness?: 'polite' | 'assertive';
 	}
 
-	export const Notice: React.FC<NoticeProps>;
+	export const Notice: FC<NoticeProps>;
 
 	export interface SpinnerProps {
 		className?: string;
 	}
 
-	export const Spinner: React.FC<SpinnerProps>;
+	export const Spinner: FC<SpinnerProps>;
 
 	export interface TextareaControlProps {
 		label: string;
@@ -85,7 +92,7 @@ declare module '@wordpress/components' {
 		__nextHasNoMarginBottom?: boolean;
 	}
 
-	export const TextareaControl: React.FC<TextareaControlProps>;
+	export const TextareaControl: FC<TextareaControlProps>;
 
 	export interface ToggleControlProps {
 		label: string;
@@ -96,7 +103,7 @@ declare module '@wordpress/components' {
 		__nextHasNoMarginBottom?: boolean;
 	}
 
-	export const ToggleControl: React.FC<ToggleControlProps>;
+	export const ToggleControl: FC<ToggleControlProps>;
 
 	export interface PanelBodyProps {
 		title?: string;
@@ -105,7 +112,7 @@ declare module '@wordpress/components' {
 		className?: string;
 	}
 
-	export const PanelBody: React.FC<PanelBodyProps>;
+	export const PanelBody: FC<PanelBodyProps>;
 }
 
 declare module '@wordpress/api-fetch' {
@@ -158,7 +165,7 @@ declare module '@wordpress/plugins' {
 }
 
 declare module '@wordpress/editor' {
-	import type { ReactNode } from 'react';
+	import type { FC, ReactNode } from 'react';
 
 	export interface PluginSidebarProps {
 		name: string;
@@ -168,7 +175,7 @@ declare module '@wordpress/editor' {
 		children?: ReactNode;
 	}
 
-	export const PluginSidebar: React.FC<PluginSidebarProps>;
+	export const PluginSidebar: FC<PluginSidebarProps>;
 
 	export interface PluginSidebarMoreMenuItemProps {
 		target: string;
@@ -176,11 +183,11 @@ declare module '@wordpress/editor' {
 		children?: ReactNode;
 	}
 
-	export const PluginSidebarMoreMenuItem: React.FC<PluginSidebarMoreMenuItemProps>;
+	export const PluginSidebarMoreMenuItem: FC<PluginSidebarMoreMenuItemProps>;
 }
 
 declare module '@wordpress/block-editor' {
-	import type { ReactNode, HTMLAttributes } from 'react';
+	import type { FC, HTMLAttributes, ReactNode } from 'react';
 
 	export function useBlockProps(
 		props?: HTMLAttributes<HTMLElement>
@@ -190,7 +197,7 @@ declare module '@wordpress/block-editor' {
 		children?: ReactNode;
 	}
 
-	export const InspectorControls: React.FC<InspectorControlsProps>;
+	export const InspectorControls: FC<InspectorControlsProps>;
 }
 
 declare module '@wordpress/blocks' {
@@ -239,5 +246,3 @@ declare module '@wordpress/interactivity' {
 		attributes: Record<string, unknown>;
 	};
 }
-
-export {};

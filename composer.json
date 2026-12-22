@@ -32,7 +32,7 @@
 	},
 	"scripts": {
 		"test": "phpunit --configuration phpunit.xml.dist",
-		"phpstan": "phpstan analyse --configuration phpstan.neon.dist --memory-limit=512M",
+		"phpstan": "phpstan analyse --configuration phpstan.neon.dist --memory-limit=1G",
 		"phpcs": "phpcs --standard=phpcs.xml.dist",
 		"phpcbf": "phpcbf --standard=phpcs.xml.dist",
 		"lint": [
