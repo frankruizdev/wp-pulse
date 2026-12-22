@@ -38,8 +38,13 @@ final class HealthBadgeRenderSecurityTest extends TestCase {
 		$block   = new \WP_Block( [ 'postId' => $postId ] );
 
 		ob_start();
-		$returned = include $this->renderFile;
-		$buffered = (string) ob_get_clean();
+		try {
+			$returned = include $this->renderFile;
+			$buffered = (string) ob_get_clean();
+		} catch ( \Throwable $e ) {
+			ob_end_clean();
+			throw $e;
+		}
 
 		if ( '' === $buffered && is_string( $returned ) ) {
 			return $returned;
